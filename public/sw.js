@@ -1,9 +1,14 @@
-const CACHE_NAME = 'alien-invasion-pwa-v2';
+const CACHE_NAME = 'alien-invasion-pwa-v3';
 const SHELL_ASSETS = [
   '/manifest.webmanifest',
   '/icons/apple-touch-icon-180.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
+  '/sprites/player_fighter.webp',
+  '/sprites/alien_saucer.webp',
+  '/sprites/alien_viper.webp',
+  '/sprites/alien_dreadnought.webp',
+  '/sprites/earth_backdrop.webp',
 ];
 
 self.addEventListener('install', (event) => {

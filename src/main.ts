@@ -6,6 +6,7 @@ import { SoundEngine } from './game/audio';
 import { VfxSystem } from './game/vfx';
 import { InputManager } from './game/input';
 import { PwaManager } from './game/pwa';
+import { loadGameSprites } from './game/assets';
 
 const HIGH_SCORE_KEY = 'alien_invasion_best_score_v1';
 
@@ -447,9 +448,15 @@ function bootstrap(): void {
   updateSoundButton();
   syncHud(true);
 
-  // Render initial showcase frame immediately, then fade out boot screen smoothly
-  renderer.render(ctx, engine, vfx, 1, 0);
-  dismissBootScreen();
+  // Preload photorealistic ship sprites & Earth backdrop while updating boot progress bar
+  void loadGameSprites((loaded, total) => {
+    const pct = 78 + Math.round((loaded / total) * 20);
+    setBootProgress(pct, `LOADING SPACECRAFT HULLS (${loaded}/${total})...`);
+  }).then((sprites) => {
+    renderer.setSprites(sprites);
+    renderer.render(ctx, engine, vfx, 1, 0);
+    dismissBootScreen();
+  });
 
   // Main fixed-timestep simulation + smooth display-rate rendering loop
   let lastTime = performance.now();
