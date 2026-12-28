@@ -435,6 +435,79 @@ kbd {
   border-radius: 7px;
 }
 
+.version-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 4px 6px 4px 10px;
+  background: rgba(4, 9, 19, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+}
+
+.version-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.refresh-btn:hover {
+  background: #334155;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.refresh-btn:active {
+  transform: scale(0.96);
+}
+
+.refresh-btn.is-update-ready {
+  color: #03111f;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  border-color: #fef08a;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+}
+
+.refresh-glyph {
+  display: inline-block;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.refresh-btn.is-spinning .refresh-glyph {
+  animation: ai-refresh-spin 0.85s linear infinite;
+}
+
+@keyframes ai-refresh-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .overlay-hint {
   margin: 10px 0 0;
   font-size: 0.7rem;
@@ -755,8 +828,13 @@ kbd {
   }
 
   .overlay-hint {
-    margin-top: 7px;
-    font-size: 0.64rem;
+    margin-top: 6px;
+    font-size: 0.62rem;
+  }
+
+  .version-bar {
+    margin-top: 8px;
+    padding: 3px 5px 3px 9px;
   }
 
   .summary-grid {

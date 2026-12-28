@@ -39,12 +39,44 @@ function renderLifePips(container: HTMLElement, totalShips: number): void {
   }
 }
 
+function setBootProgress(pct: number, statusText: string): void {
+  const fillEl = document.getElementById('ai-boot-fill');
+  const statusEl = document.getElementById('ai-boot-status');
+  const pctEl = document.getElementById('ai-boot-pct');
+  const clamped = Math.max(8, Math.min(100, Math.round(pct)));
+  if (fillEl) {
+    fillEl.style.transform = `scaleX(${(clamped / 100).toFixed(3)})`;
+  }
+  if (statusEl) {
+    statusEl.textContent = statusText;
+  }
+  if (pctEl) {
+    pctEl.textContent = `${String(clamped).padStart(2, '0')}%`;
+  }
+}
+
+function dismissBootScreen(): void {
+  const bootEl = document.getElementById('ai-boot-screen');
+  if (!bootEl) return;
+  setBootProgress(100, 'ORBITAL DEFENSE ONLINE · READY');
+  window.setTimeout(() => {
+    bootEl.classList.add('is-ready');
+    window.setTimeout(() => {
+      bootEl.remove();
+    }, 460);
+  }, 180);
+}
+
 function bootstrap(): void {
+  setBootProgress(24, 'MOUNTING HD CANVAS CORE...');
+
   const canvas = document.getElementById('game-canvas') as HTMLCanvasElement;
   const stage = document.getElementById('stage') as HTMLElement;
   const cabinet = document.getElementById('game-cabinet') as HTMLElement;
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) throw new Error('Unable to initialize 2D canvas context');
+
+  setBootProgress(52, 'LOADING WEAPON & WAVE MATRICES...');
 
   const engine = new AlienInvasionEngine();
   const renderer = new ArcadeRenderer();
@@ -122,6 +154,14 @@ function bootstrap(): void {
   const btnStart = document.getElementById('btn-start')!;
   const btnInstall = document.getElementById('btn-install')!;
   const iosInstallTip = document.getElementById('ios-install-tip')!;
+  const versionTags = [
+    document.getElementById('version-tag-title')!,
+    document.getElementById('version-tag-pause')!,
+  ];
+  const refreshBtns = [
+    document.getElementById('btn-refresh-title') as HTMLButtonElement,
+    document.getElementById('btn-refresh-pause') as HTMLButtonElement,
+  ];
   const btnResume = document.getElementById('btn-resume')!;
   const btnRestartPause = document.getElementById('btn-restart-pause')!;
   const btnPlayAgain = document.getElementById('btn-play-again')!;
@@ -132,13 +172,30 @@ function bootstrap(): void {
   const btnFullscreen = document.getElementById('btn-fullscreen')!;
   const touchDeck = document.getElementById('touch-deck')!;
 
+  setBootProgress(78, 'SYNCHRONIZING TELEMETRY & PWA CORE...');
+
   pwa.onChange((state) => {
     const showInstall = !state.isStandalone && (state.canInstallPrompt || state.isIOS);
     btnInstall.hidden = !showInstall;
+    btnInstall.textContent = state.isIOS ? 'FULLSCREEN APP' : 'INSTALL APP';
     if (state.isStandalone) {
       iosInstallTip.hidden = true;
     }
     btnFullscreen.classList.toggle('is-active', state.isFullscreen);
+
+    for (const tag of versionTags) {
+      tag.textContent = state.build.label;
+    }
+    for (const btn of refreshBtns) {
+      btn.classList.toggle('is-update-ready', state.updateAvailable);
+      btn.classList.toggle('is-spinning', state.checkingUpdate);
+      const labelEl = btn.querySelector('.refresh-label');
+      if (labelEl) {
+        labelEl.textContent = state.updateAvailable
+          ? `UPDATE${state.remoteLabel ? ` · ${state.remoteLabel.split(' · ').pop()}` : ''}`
+          : 'REFRESH';
+      }
+    }
   });
 
   btnInstall.addEventListener('click', () => {
@@ -148,6 +205,12 @@ function bootstrap(): void {
       }
     });
   });
+
+  for (const btn of refreshBtns) {
+    btn.addEventListener('click', () => {
+      void pwa.forceRefreshApp();
+    });
+  }
 
   function updateSoundButton(): void {
     iconSoundOn.hidden = !audio.enabled;
@@ -383,6 +446,10 @@ function bootstrap(): void {
 
   updateSoundButton();
   syncHud(true);
+
+  // Render initial showcase frame immediately, then fade out boot screen smoothly
+  renderer.render(ctx, engine, vfx, 1, 0);
+  dismissBootScreen();
 
   // Main fixed-timestep simulation + smooth display-rate rendering loop
   let lastTime = performance.now();
