@@ -7,8 +7,13 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Alien Invasion" />
     <meta name="theme-color" content="#04070e" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -146,9 +151,17 @@
                 <div class="ctrl-item"><kbd>P</kbd> <em>Pause</em> · <kbd>S</kbd> <em>Sound</em></div>
               </div>
 
-              <button type="button" class="primary-btn" id="btn-start">
-                LAUNCH MISSION
-              </button>
+              <div class="overlay-actions overlay-title-actions">
+                <button type="button" class="primary-btn" id="btn-start">
+                  LAUNCH MISSION
+                </button>
+                <button type="button" class="secondary-btn" id="btn-install" hidden>
+                  INSTALL APP
+                </button>
+              </div>
+              <p class="ios-install-tip" id="ios-install-tip" hidden>
+                In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for fullscreen offline play.
+              </p>
               <p class="overlay-hint">Press Space, Enter, or tap Launch · Original by Ben Librojo</p>
             </div>
           </div>

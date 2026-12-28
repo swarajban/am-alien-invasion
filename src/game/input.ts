@@ -47,6 +47,62 @@ export class InputManager {
     this.engine = engine;
     this.callbacks = callbacks;
     this.bindKeyboard();
+    this.bindZoomGuard();
+  }
+
+  /**
+   * Prevents iOS Safari double-tap zoom and pinch-zoom during rapid arcade tapping,
+   * while preserving single-tap click activation on UI menu/icon buttons.
+   */
+  private bindZoomGuard(): void {
+    const blockEvent = (e: Event) => {
+      e.preventDefault();
+    };
+
+    // Block Safari pinch-zoom gesture events & browser dblclick zoom
+    document.addEventListener('gesturestart', blockEvent, { passive: false });
+    document.addEventListener('gesturechange', blockEvent, { passive: false });
+    document.addEventListener('gestureend', blockEvent, { passive: false });
+    document.addEventListener('dblclick', blockEvent, { passive: false });
+
+    // Prevent multi-finger pinch zoom on touchmove while keeping pointerdown/up pads active
+    document.addEventListener(
+      'touchmove',
+      (e: TouchEvent) => {
+        if (e.touches.length > 1) {
+          e.preventDefault();
+        }
+      },
+      { passive: false },
+    );
+
+    // Block iOS Safari double-tap-to-zoom on rapid taps everywhere
+    let lastTouchEnd = 0;
+    document.addEventListener(
+      'touchend',
+      (e: TouchEvent) => {
+        const target = e.target as HTMLElement | null;
+        const isGameControl = Boolean(
+          target?.closest('.pad-btn, .touch-btn, #steer-pad, canvas'),
+        );
+        const now = performance.now();
+
+        // Game pads use Pointer Events, so preventing default touchend never blocks input
+        // and completely eliminates iOS double-tap zoom even on rapid cluster/fire taps.
+        if (isGameControl) {
+          e.preventDefault();
+          lastTouchEnd = now;
+          return;
+        }
+
+        // For regular UI buttons / backdrop, suppress zoom on rapid second tap
+        if (now - lastTouchEnd < 360) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      },
+      { passive: false },
+    );
   }
 
   private pressTouchKey(keyCode: KeyCode): void {

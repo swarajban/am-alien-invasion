@@ -5,6 +5,7 @@ import { ArcadeRenderer } from './game/renderer';
 import { SoundEngine } from './game/audio';
 import { VfxSystem } from './game/vfx';
 import { InputManager } from './game/input';
+import { PwaManager } from './game/pwa';
 
 const HIGH_SCORE_KEY = 'alien_invasion_best_score_v1';
 
@@ -49,6 +50,7 @@ function bootstrap(): void {
   const renderer = new ArcadeRenderer();
   const vfx = new VfxSystem();
   const audio = new SoundEngine();
+  const pwa = new PwaManager();
 
   let bestScore = loadBestScore();
   engine.highScore = bestScore;
@@ -118,6 +120,8 @@ function bootstrap(): void {
   const gameoverRecord = document.getElementById('gameover-record')!;
 
   const btnStart = document.getElementById('btn-start')!;
+  const btnInstall = document.getElementById('btn-install')!;
+  const iosInstallTip = document.getElementById('ios-install-tip')!;
   const btnResume = document.getElementById('btn-resume')!;
   const btnRestartPause = document.getElementById('btn-restart-pause')!;
   const btnPlayAgain = document.getElementById('btn-play-again')!;
@@ -127,6 +131,23 @@ function bootstrap(): void {
   const btnPause = document.getElementById('btn-pause')!;
   const btnFullscreen = document.getElementById('btn-fullscreen')!;
   const touchDeck = document.getElementById('touch-deck')!;
+
+  pwa.onChange((state) => {
+    const showInstall = !state.isStandalone && (state.canInstallPrompt || state.isIOS);
+    btnInstall.hidden = !showInstall;
+    if (state.isStandalone) {
+      iosInstallTip.hidden = true;
+    }
+    btnFullscreen.classList.toggle('is-active', state.isFullscreen);
+  });
+
+  btnInstall.addEventListener('click', () => {
+    void pwa.triggerInstall().then((result) => {
+      if (result === 'ios-guide') {
+        iosInstallTip.hidden = !iosInstallTip.hidden;
+      }
+    });
+  });
 
   function updateSoundButton(): void {
     iconSoundOn.hidden = !audio.enabled;
@@ -188,11 +209,7 @@ function bootstrap(): void {
   sideBtnPause.addEventListener('click', handleTogglePause);
 
   btnFullscreen.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      void cabinet.requestFullscreen?.();
-    } else {
-      void document.exitFullscreen?.();
-    }
+    void pwa.toggleFullscreen(cabinet);
   });
 
   // High-DPI backing store resize observer
@@ -233,6 +250,7 @@ function bootstrap(): void {
 
     if (force || engine.phase !== lastPhase) {
       lastPhase = engine.phase;
+      pwa.setGameplayActive(engine.phase === 'playing');
       overlayTitle.hidden = engine.phase !== 'title';
       overlayPause.hidden = engine.phase !== 'paused';
       overlayGameover.hidden = engine.phase !== 'gameover';
