@@ -1,0 +1,994 @@
+:root {
+  --bg-void: #04070e;
+  --bg-cabinet: #0a101d;
+  --bg-surface: #0f172a;
+  --bg-surface-elevated: #162238;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-cyan: #38bdf8;
+  --accent-cyan-soft: rgba(56, 189, 248, 0.14);
+  --accent-emerald: #22c55e;
+  --accent-amber: #f59e0b;
+  --accent-crimson: #ef4444;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at 50% 0%, #0d182b 0%, var(--bg-void) 68%);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.cabinet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100dvh;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+/* Landscape handheld wings hidden by default on desktop */
+.side-wing {
+  display: none;
+}
+
+/* ─── Top Telemetry Bar ─── */
+.hud-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, rgba(22, 34, 56, 0.92), rgba(11, 18, 32, 0.92));
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hud-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.hud-wave {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--accent-cyan-soft);
+  color: #bae6fd;
+  white-space: nowrap;
+}
+
+.hud-threat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  white-space: nowrap;
+}
+
+.hud-scores {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.stat-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.stat-best {
+  color: var(--text-secondary);
+}
+
+.stat-lives {
+  align-items: flex-start;
+  min-width: 68px;
+}
+
+.lives-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 18px;
+  margin-top: 2px;
+}
+
+.life-pip {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.life-pip.is-last {
+  color: var(--accent-amber);
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn.is-active {
+  color: var(--accent-cyan);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* ─── Playfield Stage ─── */
+.stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 400 / 350;
+  background: #03060d;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ─── Overlays (Title, Pause, Game Over) ─── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(3, 7, 16, 0.74);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 10;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 22px 24px;
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.96), rgba(9, 14, 26, 0.97));
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.overlay-compact {
+  max-width: 380px;
+}
+
+.overlay-kicker {
+  margin: 0 0 5px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-cyan);
+}
+
+.overlay-danger {
+  color: #f87171;
+}
+
+.overlay-heading {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+.overlay-desc {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  background: rgba(4, 9, 19, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  text-align: left;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.ctrl-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ctrl-item em {
+  font-style: normal;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 184px;
+  padding: 10px 22px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #03111f;
+  background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.32);
+  transition: transform 120ms ease, filter 140ms ease, box-shadow 140ms ease;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.42);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.secondary-btn:hover {
+  background: #334155;
+}
+
+.overlay-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.overlay-hint {
+  margin: 10px 0 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.new-record {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fef08a;
+  background: rgba(245, 158, 11, 0.2);
+  border-radius: 5px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.summary-cell {
+  padding: 8px 10px;
+  background: rgba(4, 9, 19, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.summary-val {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ─── Bottom Weapons & Shield Console ─── */
+.hud-bottom {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.shield-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: linear-gradient(180deg, rgba(22, 34, 56, 0.9), rgba(11, 18, 32, 0.92));
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.shield-panel.is-shielding,
+.wing-shield-wrap.is-shielding {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: linear-gradient(180deg, rgba(14, 55, 86, 0.92), rgba(11, 24, 42, 0.95));
+}
+
+.shield-panel.is-low .shield-fill,
+.wing-shield-wrap.is-low .shield-fill {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.shield-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.panel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.shield-pct {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.shield-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(3, 7, 16, 0.8);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.shield-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc);
+  transition: width 70ms linear;
+}
+
+.weapon-rack {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weapon-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: linear-gradient(180deg, rgba(22, 34, 56, 0.9), rgba(11, 18, 32, 0.92));
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  transition: border-color 140ms ease, opacity 140ms ease;
+}
+
+.weapon-slot.is-empty {
+  opacity: 0.48;
+}
+
+.weapon-slot.is-locked {
+  opacity: 0.42;
+}
+
+.weapon-slot.is-armed {
+  border-color: rgba(250, 204, 21, 0.7);
+  background: linear-gradient(180deg, rgba(66, 48, 14, 0.92), rgba(24, 18, 9, 0.95));
+}
+
+.weapon-slot.is-upgraded .weapon-tier {
+  color: #fde047;
+}
+
+.weapon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.weapon-name {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.weapon-bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.weapon-ammo {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.weapon-tier {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+/* ─── Portrait Touch Deck ─── */
+.touch-deck {
+  display: none;
+  width: 100%;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.touch-group {
+  display: flex;
+  gap: 6px;
+}
+
+.touch-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  touch-action: none;
+}
+
+.touch-btn.is-pressed {
+  background: #0284c7;
+  border-color: #7dd3fc;
+}
+
+.touch-fire {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+/* ─── iPhone / Duo Landscape Handheld Ergonomic Mode ───
+ * Activates automatically on phone/handheld landscape screens (short height <= 560px)
+ * or coarse-pointer touch devices in landscape. Gives the 8:7 playfield 100% height
+ * flanked by left-thumb steering/defense and right-thumb weapons with safe-area padding.
+ */
+@media (orientation: landscape) and (max-height: 560px),
+  (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  .cabinet {
+    display: grid;
+    grid-template-columns: minmax(144px, 1fr) auto minmax(156px, 1fr);
+    grid-template-rows: 1fr;
+    align-items: stretch;
+    justify-items: stretch;
+    gap: 10px;
+    max-width: none;
+    width: 100vw;
+    height: 100dvh;
+    padding:
+      max(6px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+
+  .hud-top,
+  .hud-bottom,
+  .touch-deck {
+    display: none !important;
+  }
+
+  .side-wing {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    height: 100%;
+    padding: 2px 0;
+  }
+
+  .stage-wrap {
+    height: 100%;
+    width: auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage {
+    height: 100%;
+    width: auto;
+    max-width: calc(100vw - 320px);
+    aspect-ratio: 400 / 350;
+    border-radius: 10px;
+  }
+
+  /* Compact overlays for ~390px iPhone landscape height */
+  .overlay {
+    padding: 10px;
+  }
+
+  .overlay-card {
+    padding: 12px 14px;
+    border-radius: 11px;
+  }
+
+  .overlay-kicker {
+    font-size: 0.58rem;
+    margin-bottom: 3px;
+  }
+
+  .overlay-heading {
+    font-size: 1.32rem;
+    margin-bottom: 5px;
+  }
+
+  .overlay-desc {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .controls-grid {
+    display: none;
+  }
+
+  .primary-btn {
+    min-width: 164px;
+    padding: 9px 18px;
+    font-size: 0.82rem;
+  }
+
+  .overlay-hint {
+    margin-top: 7px;
+    font-size: 0.64rem;
+  }
+
+  .summary-grid {
+    gap: 6px;
+    margin: 8px 0 10px;
+  }
+
+  .summary-cell {
+    padding: 6px 8px;
+  }
+
+  .summary-val {
+    font-size: 0.92rem;
+  }
+
+  /* Wing telemetry cards */
+  .wing-telemetry {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    background: linear-gradient(180deg, rgba(20, 31, 52, 0.92), rgba(10, 16, 29, 0.94));
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+  }
+
+  .wing-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .wing-score-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .wing-best-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .wing-threat {
+    align-self: flex-start;
+    font-size: 0.62rem;
+    padding: 2px 6px;
+  }
+
+  .wing-shield-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(5, 10, 20, 0.55);
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+
+  /* Ergonomic thumb pads */
+  .wing-controls-left,
+  .wing-controls-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .wing-def-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .steer-pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    touch-action: none;
+  }
+
+  .wing-specials {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .pad-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 6px;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, rgba(26, 40, 66, 0.94), rgba(13, 21, 38, 0.96));
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    cursor: pointer;
+    touch-action: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: transform 60ms ease, background 80ms ease, border-color 80ms ease;
+  }
+
+  .pad-btn.is-pressed {
+    transform: scale(0.96);
+    background: linear-gradient(180deg, #0369a1, #075985);
+    border-color: #7dd3fc;
+  }
+
+  .pad-btn.is-empty {
+    opacity: 0.42;
+  }
+
+  .pad-btn.is-locked {
+    opacity: 0.4;
+  }
+
+  .pad-btn.is-armed {
+    border-color: rgba(250, 204, 21, 0.85);
+    background: linear-gradient(180deg, rgba(113, 63, 18, 0.95), rgba(50, 28, 8, 0.96));
+  }
+
+  .pad-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .pad-sub,
+  .pad-meta {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+  }
+
+  .pad-shield {
+    min-height: 52px;
+    border-color: rgba(56, 189, 248, 0.36);
+  }
+
+  .pad-warp {
+    min-height: 52px;
+    border-color: rgba(148, 163, 184, 0.34);
+  }
+
+  .pad-dir {
+    min-height: 78px;
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+
+  .pad-special {
+    min-height: 54px;
+    padding: 6px 4px;
+  }
+
+  .pad-fire {
+    min-height: 76px;
+    background: linear-gradient(180deg, rgba(14, 116, 144, 0.9), rgba(8, 51, 68, 0.96));
+    border-color: rgba(56, 189, 248, 0.65);
+  }
+
+  .pad-fire.is-pressed {
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: #03111f;
+  }
+
+  .pad-fire.is-pressed .pad-meta {
+    color: #03111f;
+  }
+
+  .pad-fire-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* ─── Standard Mobile Portrait & Narrow Desktop ─── */
+@media (max-width: 720px) and (orientation: portrait) {
+  .cabinet {
+    padding:
+      max(8px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+
+  .hud-top {
+    padding: 6px 10px;
+    flex-wrap: wrap;
+  }
+
+  .hud-title {
+    font-size: 0.82rem;
+  }
+
+  .hud-scores {
+    gap: 12px;
+  }
+
+  .hud-bottom {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .weapon-rack {
+    gap: 5px;
+  }
+
+  .weapon-slot {
+    padding: 5px 7px;
+  }
+
+  .weapon-ammo {
+    font-size: 0.78rem;
+  }
+
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .touch-deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .touch-weap {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Ensure stage fits width when viewport is tall/narrow */
+@media (max-aspect-ratio: 4/3) and (min-height: 561px) {
+  .stage {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+}
